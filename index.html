@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Atuel Moreno</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1083,49 +1086,49 @@
                     '21 — Flyer',
                     '21 — Flyer',
                     '',
-                    ['assets/flyers/21-anna-silvestri-blister.jpg']
+                    ['assets/flyers/21-anna-silvestri-blister.jpg?v=20261227b']
                 ],
                 [
                     '22 — Flyer',
                     '22 — Flyer',
                     'compact',
-                    ['assets/flyers/22-el-cordobazo-blister.jpg']
+                    ['assets/flyers/22-el-cordobazo-blister.jpg?v=20261227b']
                 ],
                 [
                     '23 — Flyer',
                     '23 — Flyer',
                     '',
-                    ['assets/flyers/23-kandanga-bandas.jpg']
+                    ['assets/flyers/23-kandanga-bandas.jpg?v=20261227b']
                 ],
                 [
                     '24 — Flyer',
                     '24 — Flyer',
                     'offset',
-                    ['assets/flyers/24-11-de-septiembre-blister.jpg']
+                    ['assets/flyers/24-11-de-septiembre-blister.jpg?v=20261227b']
                 ],
                 [
                     '25 — Flyer',
                     '25 — Flyer',
                     '',
-                    ['assets/flyers/25-9-11-blister.jpg']
+                    ['assets/flyers/25-9-11-blister.jpg?v=20261227b']
                 ],
                 [
                     '26 — Flyer',
                     '26 — Flyer',
                     'compact',
-                    ['assets/flyers/26-flyer-kandanga.jpg']
+                    ['assets/flyers/26-flyer-kandanga.jpg?v=20261227b']
                 ],
                 [
                     '27 — Trabajo visual',
                     '27 — Visual work',
                     '',
-                    ['assets/trabajos/27-lenin-dice.jpg']
+                    ['assets/trabajos/27-lenin-dice.jpg?v=20261227b']
                 ],
                 [
                     '28 — Trabajo visual',
                     '28 — Visual work',
                     'offset',
-                    ['assets/trabajos/28-calavera-bebe.jpg']
+                    ['assets/trabajos/28-calavera-bebe.jpg?v=20261227b']
                 ]
             ];
 
@@ -1709,9 +1712,11 @@
                     }
 
                     var scale = zoomScales[stage];
-                    var baseWidth = dom.modalImg.naturalWidth || 2048;
+                    var fittedWidth = dom.modalImg.getBoundingClientRect().width || 800;
+                    var naturalW = dom.modalImg.naturalWidth || 2048;
+                    var baseWidth = Math.max(naturalW * scale, fittedWidth * 2.0);
                     dom.modalScrollBody.classList.add('is-zoomed');
-                    dom.modalImg.style.width = Math.round(baseWidth * scale) + 'px';
+                    dom.modalImg.style.width = Math.round(baseWidth) + 'px';
                     dom.modalImg.style.height = 'auto';
                     dom.zoomContainer.style.cursor = 'zoom-out';
 
